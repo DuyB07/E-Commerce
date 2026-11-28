@@ -1,9 +1,12 @@
 import sql from 'mssql';
 import { getPool } from '../configs/database.config.js';
 
-export const getAllProducts = async () => {
+export const getAllProducts = async (isAdmin = false) => {
     const pool = await getPool();
-    const result = await pool.request().query('SELECT * FROM products WHERE is_active = 1 ORDER BY created_at DESC');
+    const query = isAdmin
+        ? 'SELECT * FROM products ORDER BY created_at DESC'
+        : 'SELECT * FROM products WHERE is_active = 1 ORDER BY created_at DESC';
+    const result = await pool.request().query(query);
     return result.recordset;
 };
 

@@ -7,6 +7,7 @@ import { validate } from '../middlewares/validate.middleware.js';
 const router = express.Router();
 
 router.get('/', productController.getAllProducts);
+router.get('/admin', verifyToken, requireAdmin, productController.getAllProducts);
 router.get('/:id', productController.getProductById);
 
 router.use(verifyToken, requireAdmin);

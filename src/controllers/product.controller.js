@@ -2,7 +2,8 @@ import * as productService from '../services/product.service.js';
 
 export const getAllProducts = async (req, res, next) => {
     try {
-        const products = await productService.getProducts();
+        const isAdmin = req.path === '/admin';
+        const products = await productService.getProducts(isAdmin);
         res.status(200).json({
             success: true,
             data: products

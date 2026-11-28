@@ -1,8 +1,8 @@
 import * as productRepo from '../repositories/product.repository.js';
 import { NotFoundError } from '../utils/error.helper.js';
 
-export const getProducts = async () => {
-    return await productRepo.getAllProducts();
+export const getProducts = async (isAdmin = false) => {
+    return await productRepo.getAllProducts(isAdmin);
 };
 
 export const getProduct = async (id) => {
